@@ -1,0 +1,355 @@
+/* Los Gardios — Partner Handbook (Hebrew). Print stylesheet for WeasyPrint 70.
+   Units are points; colours are the brand palette. Keep this file in sync with build.py. */
+
+@font-face { font-family: "FRL"; font-weight: 300; src: url(assets/fonts/FRL-300.ttf); }
+@font-face { font-family: "FRL"; font-weight: 400; src: url(assets/fonts/FRL-400.ttf); }
+@font-face { font-family: "FRL"; font-weight: 500; src: url(assets/fonts/FRL-500.ttf); }
+@font-face { font-family: "FRL"; font-weight: 700; src: url(assets/fonts/FRL-700.ttf); }
+@font-face { font-family: "EBG"; font-weight: 400; src: url(assets/fonts/EBG-400.ttf); }
+@font-face { font-family: "EBG"; font-weight: 500; src: url(assets/fonts/EBG-500.ttf); }
+
+:root {
+  --ink: #1e1b16; --ink2: #6b6252; --mute: #9a9182; --bronze: #96793f; --bronze2: #735d3e;
+  --rule: #d9d1c1; --paper: #e8ddd0; --dark: #221610; --cream: #f5ede0; --sand: #9a8a76;
+  --purple: #4b2170; --card: #efe7db;
+}
+
+/* ------------------------------------------------------------------ pages */
+@page {
+  size: 612pt 792pt;
+  margin: 68.4pt 64.8pt 64.8pt 64.8pt;
+  background: var(--paper);
+  @top-left { content: string(runhead); font-family: FRL; font-weight: 500; font-size: 7.6pt; color: var(--mute);
+              vertical-align: top; padding-top: 29.6pt; }
+  @bottom-left { content: "מדריך השותף · גרסה 1.0 · חסוי"; font-family: FRL; font-size: 7.6pt; color: var(--mute);
+                 vertical-align: top; padding-top: 27.2pt; direction: rtl; }
+  @bottom-right { content: counter(page); font-family: FRL; font-size: 8.5pt; color: var(--mute);
+                  vertical-align: top; padding-top: 26.4pt; }
+}
+@page cover   { margin: 0; background: var(--dark);
+  @top-left { content: none } @bottom-left { content: none } @bottom-right { content: none } }
+@page chapter { margin: 0; background: var(--paper);
+  @top-left { content: none } @bottom-left { content: none } @bottom-right { content: none } }
+@page chapter-dark { margin: 0; background: var(--dark);
+  @top-left { content: none } @bottom-left { content: none } @bottom-right { content: none } }
+
+html { direction: rtl; }
+body { margin: 0; font-family: FRL, EBG; font-size: 10.6pt; line-height: 17.385pt; color: var(--ink);
+       text-align: justify; hyphens: none; }
+.rh { string-set: runhead content(); display: block; position: absolute; visibility: hidden; height: 0; }
+.lat { font-family: EBG, FRL; font-size: 0.93em; color: var(--ink2); direction: ltr; unicode-bidi: embed; }
+b, strong { font-weight: 700; }
+
+/* ------------------------------------------------------------------ cover */
+.cover { page: cover; position: relative; height: 792pt; color: var(--cream); break-after: page; }
+.cover img.logo { position: absolute; left: 61.2pt; top: 93.6pt; width: 85pt; height: 81.5pt; }
+.cover .brand { position: absolute; right: 61.2pt; top: 369.5pt; font-weight: 700; font-size: 9pt; color: var(--bronze2); }
+.cover h1 { position: absolute; right: 61.2pt; top: 403.5pt; margin: 0; font-weight: 400; font-size: 62pt; line-height: 74pt; color: var(--cream); white-space: nowrap; }
+.cover .sub { position: absolute; right: 61.2pt; top: 491pt; font-size: 12.6pt; color: var(--sand); }
+.cover .rule { position: absolute; right: 61.2pt; top: 544.2pt; width: 75.6pt; border-top: 1.1pt solid var(--bronze2); }
+.cover .ver { position: absolute; right: 61.2pt; top: 558pt; font-size: 9pt; color: var(--sand); }
+.legal-foot { position: absolute; right: 61.2pt; top: 719.5pt; text-align: right; line-height: 15pt; }
+.legal-foot .l1 { font-size: 7pt; }
+.legal-foot .l2 { font-family: EBG; font-size: 6.6pt; direction: ltr; text-align: right; }
+.cover .legal-foot { color: var(--cream); }
+
+/* ------------------------------------------------------------------ chapter dividers */
+.chapter { page: chapter; position: relative; height: 792pt; break-before: page; break-after: page; }
+.chapter.dark { page: chapter-dark; color: var(--cream); }
+.chapter img.photo { position: absolute; left: -201.6pt; top: 270pt; width: 658.8pt; height: 658.8pt; }
+.chapter .topbar { position: absolute; left: 61.2pt; right: 61.2pt; top: 43pt; height: 17.9pt; border-bottom: 0.5pt solid var(--ink); }
+.chapter.dark .topbar { border-bottom-color: var(--cream); }
+.chapter .topbar .brand { position: absolute; right: 0; top: 0; font-weight: 700; font-size: 8.6pt; }
+.chapter .topbar .en { position: absolute; left: 0; top: 0; font-family: EBG; font-size: 7.4pt; letter-spacing: 3.2pt; color: var(--ink2); direction: ltr; }
+.chapter.dark .topbar .en { color: var(--sand); }
+.chapter .part { position: absolute; right: 61.2pt; top: 108.5pt; font-size: 8.6pt; color: var(--bronze2); }
+.chapter .part::before { content: ""; position: absolute; right: 22pt; top: 5.1pt; width: 30.2pt; border-top: 0.8pt solid var(--bronze2); display: none; }
+.chapter .prule { position: absolute; left: 520.6pt; width: 30.2pt; top: 117.1pt; border-top: 0.8pt solid var(--bronze2); }
+.chapter .num { position: absolute; right: 59pt; top: 127pt; font-weight: 300; font-size: 62pt; line-height: 74pt; color: var(--bronze2); }
+.chapter h1 { position: absolute; right: 59.8pt; top: 200pt; width: 440pt; margin: 0; font-weight: 400; font-size: 44pt; line-height: 51pt; text-align: right; }
+.chapter .trule { position: absolute; left: 475.2pt; width: 75.6pt; top: 336.3pt; border-top: 1.1pt solid var(--bronze2); }
+.chapter .lead { position: absolute; right: 61.2pt; top: 350.5pt; width: 312pt; font-size: 11.2pt; line-height: 18pt; color: var(--ink2); text-align: right; }
+.chapter .toc-line { position: absolute; right: 61.2pt; width: 290pt; font-size: 9.2pt; line-height: 15.5pt; color: var(--mute); text-align: right; }
+.chapter.dark .lead { color: var(--sand); }
+.chapter.dark .toc-line { color: var(--cream); }
+.chapter .legal-foot { color: var(--ink); }
+.chapter.dark .legal-foot { color: var(--cream); }
+
+/* ------------------------------------------------------------------ section headers */
+.sec { break-before: page; }
+.sec-head { border-bottom: 0.8pt solid var(--bronze); padding-bottom: 14pt; margin-bottom: 25pt; }
+.sec-head.marker { padding-top: 17.4pt; }
+.kicker { font-weight: 500; font-size: 8.2pt; line-height: 11pt; padding-top: 1pt; color: var(--bronze); text-align: right; }
+.sec-head h1 { margin: 9pt 0 0; font-weight: 400; font-size: 27pt; line-height: 31.5pt; text-align: right; }
+.sec-head h1 .rh { display: none; }
+
+/* ------------------------------------------------------------------ subsections ("נוסח מלא") */
+.sub { position: relative; padding: 0 34.6pt 0 104.4pt; margin-bottom: 15.99pt; }
+.sub .letter { position: absolute; right: 0; top: -1pt; font-weight: 500; font-size: 15.5pt; line-height: 20pt; color: var(--bronze); }
+.sub h3 { margin: 0 0 6.61pt; font-weight: 700; font-size: 12.8pt; line-height: 17.4pt; text-align: right; break-after: avoid; }
+.sub h3 .lat { font-size: 0.93em; font-weight: 500; }
+.sub p { margin: 0; }
+.sub p + p { margin-top: 0; }
+.refs { position: absolute; left: 0; top: 4.25pt; width: 82.8pt; border-top: 0.5pt solid var(--rule); padding-top: 6pt; text-align: right; }
+.refs .rl { font-weight: 500; font-size: 6.8pt; line-height: 15pt; color: var(--mute); }
+.refs .ri { font-size: 7.8pt; line-height: 11.8pt; color: var(--bronze); }
+
+/* asset table (9(ו)) */
+table.assets { width: 343.2pt; margin: 9.9pt 0 0 auto; border-collapse: collapse; font-size: 8.8pt; line-height: 12.4pt; }
+table.assets th { background: var(--card); font-weight: 500; font-size: 7.9pt; padding: 4.45pt 7pt; border: 0.5pt solid var(--rule); text-align: right; }
+table.assets td { padding: 5.15pt 7pt; border: 0.5pt solid var(--rule); color: var(--ink2); vertical-align: top; text-align: right; }
+table.assets td:first-child { font-weight: 700; color: var(--ink); width: 100pt; }
+
+/* ------------------------------------------------------------------ dense run-in sections (1, 15–18) */
+.dense { font-size: 9.6pt; line-height: 16.5pt; margin: 0; }
+.dense .lbl { color: var(--purple); font-weight: 700; margin-left: 2.4pt; }
+.dense .lat { font-size: 0.93em; }
+
+/* ------------------------------------------------------------------ table of contents */
+.toc .sec-head { margin-bottom: 0; }
+.toc-intro { margin: 12.1pt 0 0 150.4pt; font-size: 9.6pt; line-height: 15pt; color: var(--ink2); text-align: justify; text-align-last: right; }
+.toc-part { margin-top: 9.8pt; }
+.toc-part:first-of-type { margin-top: 12.4pt; }
+.toc-part .ph { position: relative; height: 23.4pt; border-bottom: 1pt solid var(--bronze2); margin-bottom: 2.5pt; }
+.toc-part .ph .pn { position: absolute; right: 0; top: 9.3pt; font-size: 7.2pt; line-height: 9pt; color: var(--bronze2); }
+.toc-part .ph .pt { position: absolute; right: 29.2pt; top: 3.2pt; font-weight: 700; font-size: 13pt; line-height: 17pt; color: var(--ink); white-space: nowrap; }
+.toc-row { position: relative; height: 17.5pt; border-bottom: 0.5pt solid var(--rule); }
+.toc-row a { display: block; position: relative; height: 17.5pt; color: inherit; text-decoration: none; }
+.toc-row .no { position: absolute; right: 0; top: 3.6pt; font-size: 8pt; line-height: 10pt; color: var(--mute); }
+.toc-row .tt { position: absolute; right: 25.9pt; top: 2.6pt; font-size: 9.4pt; line-height: 12pt; color: var(--ink); white-space: nowrap; }
+.toc-row .pg { position: absolute; left: 0; top: 4.2pt; font-size: 8.8pt; line-height: 11pt; color: var(--ink2); }
+.toc-row .pg::after { content: target-counter(attr(data-href), page); }
+
+/* ------------------------------------------------------------------ before-you-start */
+.intro-blocks { border-top: 1.4pt solid var(--bronze2); margin-top: 0; }
+.intro-blocks .blk { border-bottom: 0.6pt solid #cfc5b3; padding: 10.3pt 0 20.5pt; }
+.intro-blocks h2 { margin: 0 0 7.5pt; font-weight: 700; font-size: 12.5pt; line-height: 16pt; text-align: right; }
+.intro-blocks p { margin: 0; font-size: 10.2pt; line-height: 17pt; color: var(--ink2); }
+.intro-blocks .blk:last-child { border-bottom: 0; }
+.onward { margin-top: 14pt; text-align: center; font-size: 9.4pt; color: var(--mute); }
+
+/* ------------------------------------------------------------------ explainer pages */
+.explainer { break-before: page; }
+.placeholder-page { break-before: page; height: 658.8pt; }
+.placeholder-page img { width: 482.4pt; height: 658.8pt; }
+
+.before .sec-head { margin-bottom: 15.2pt; }
+
+/* sections 4–7 are set with tighter leading */
+.std.compact { line-height: 16.1pt; }
+.std.compact .sub { margin-bottom: 10.96pt; }
+p, li { widows: 3; orphans: 3; }
+
+/* ------------------------------------------------------------------ explainer components */
+.explainer .sec-head { margin-bottom: 0; }
+.ex-intro { margin: 25.6pt 0 0; font-size: 10.4pt; line-height: 17.5pt; color: var(--ink2); text-align: right; }
+.ex-note { margin: 11.5pt 0 0; border-top: 0.5pt solid #cfc5b3; padding: 8.9pt 0 0; font-size: 8.4pt; line-height: 13.3pt; color: var(--ink2); text-align: right; }
+.ex-src { margin-top: 24.4pt; border-top: 0.5pt solid var(--rule); padding-top: 10.6pt; font-size: 8.4pt; line-height: 15pt; color: var(--ink2); text-align: right; }
+.ex-src .lab { font-weight: 500; font-size: 6.9pt; line-height: 9pt; color: var(--mute); margin-bottom: 2.5pt; }
+
+/* comparison table (page "מעמד השותף") */
+table.cmp { width: 100%; margin-top: 25.6pt; border-collapse: collapse; border-top: 0.9pt solid var(--bronze2); table-layout: fixed; }
+table.cmp col, table.cmp th, table.cmp td { text-align: right; vertical-align: top; }
+table.cmp thead th { height: 22.9pt; box-sizing: border-box; padding: 6.4pt 0 0; font-weight: 500; font-size: 8.8pt; line-height: 11pt; color: var(--mute); }
+table.cmp tbody td, table.cmp tbody th { height: 58.9pt; box-sizing: border-box; border-top: 0.6pt solid #cfc5b3; padding: 10.8pt 0 0 18pt; }
+table.cmp td {  font-size: 8.8pt; line-height: 13.4pt; color: var(--ink); }
+table.cmp td:first-child { color: var(--ink2); }
+table.cmp tbody th { padding-left: 0; font-weight: 700; font-size: 9.4pt; line-height: 13pt; color: var(--ink); }
+table.cmp .cl { font-weight: 500; font-size: 6.8pt; line-height: 9pt; color: var(--mute); margin-bottom: 2.6pt; }
+table.cmp .cl.p { color: var(--bronze2); }
+.ex-intro b.k { color: var(--ink); }
+
+/* organisational units (page "המבנה הארגוני") */
+.units { margin-top: 26.1pt; height: 64.4pt; position: relative; }
+.unit { position: absolute; top: 0; width: 110.9pt; height: 63.8pt; box-sizing: border-box; background: #f7f4ec; border: 0.8pt solid #cfc5b3; padding: 10.1pt 6.5pt 0 0; text-align: right; }
+.unit:nth-child(1) { right: 0; } .unit:nth-child(2) { right: 123.8pt; } .unit:nth-child(3) { right: 247.6pt; }
+.unit.top { left: 0.1pt; height: 64.4pt; border: 1.1pt solid var(--bronze2); padding: 9.8pt 6.2pt 0 0; }
+.unit .ut { font-weight: 700; font-size: 9.8pt; line-height: 13pt; }
+.unit .ue { margin-top: 1.5pt; font-size: 8.2pt; line-height: 15pt; color: var(--mute); } .unit .ue .lat { color: var(--mute); }
+.unit .ud { font-size: 7.8pt; line-height: 16.5pt; color: var(--ink2); white-space: nowrap; }
+.units-cap { margin: 5.3pt 0 0; font-size: 7.8pt; line-height: 11pt; color: var(--mute); text-align: right; }
+table.tiermap { width: 100%; margin-top: 15pt; border-collapse: collapse; border-top: 0.6pt solid #cfc5b3; table-layout: fixed; }
+table.tiermap td { height: 25.7pt; box-sizing: border-box; border-bottom: 0.5pt solid #cfc5b3; padding: 5.2pt 0 0; vertical-align: top; text-align: right; font-size: 8.4pt; line-height: 13pt; color: var(--ink2); }
+table.tiermap td.tl { padding-top: 6.2pt; font-weight: 500; font-size: 8.2pt; color: var(--bronze2); }
+table.tiermap td.lv { padding-top: 6.7pt; font-weight: 700; font-size: 8.8pt; color: var(--ink); }
+.callout { background: #f7f4ec; border-right: 2.2pt solid var(--bronze2); padding: 5pt 7.9pt 4.9pt 18pt; font-size: 8.2pt; line-height: 12.5pt; color: var(--ink2); text-align: right; white-space: pre-wrap; }
+.callout .cl-lab { font-weight: 500; color: var(--bronze2); }
+.two-col { margin-top: 14.4pt; border-top: 0.5pt solid #cfc5b3; padding-top: 13pt; display: flex; justify-content: space-between; height: 99.3pt; box-sizing: border-box; }
+.two-col .col { width: 228.9pt; text-align: right; }
+.two-col h4 { margin: 0 0 7pt; font-weight: 700; font-size: 8.8pt; line-height: 12pt; }
+.two-col p { margin: 0; font-size: 8.4pt; line-height: 13pt; color: var(--ink2); }
+.two-col p b { color: var(--ink); }
+.two-col p.sm { font-size: 7.9pt; line-height: 11.9pt; }
+.two-col .cref { margin-top: 5.6pt; font-size: 7.2pt; line-height: 13pt; color: var(--mute); }
+.two-col .cref.sm { font-size: 7pt; margin-top: 1pt; }
+.chips { display: flex; gap: 4.3pt; margin: 0 0 10.1pt; }
+.chips span { background: #ded4c4; padding: 0 7.2pt; height: 20.6pt; line-height: 20.6pt; font-weight: 700; font-size: 8.2pt; }
+.ex-line { margin: 12pt 0 0; border-top: 0.5pt solid #cfc5b3; padding: 8pt 0 0; font-size: 8.4pt; line-height: 14pt; color: var(--ink2); text-align: right; }
+
+/* two tracks (page "שני מסלולי חלוקה") */
+.tracks { margin-top: 26pt; display: flex; justify-content: space-between; }
+.track { width: 226.1pt; height: 354.2pt; box-sizing: border-box; border-top: 2.2pt solid #ded4c4; position: relative; text-align: right; }
+.track.main { border-top-color: var(--bronze2); }
+.track h3 { margin: 15pt 0 0; font-weight: 700; font-size: 15pt; line-height: 19pt; }
+.track .tsub { margin-top: 4.8pt; font-size: 9pt; line-height: 13pt; color: var(--ink2); }
+.badge { display: inline-block; margin-top: 6pt; height: 17pt; box-sizing: border-box; border: 0.6pt solid #d9d1c1; padding: 0 6.7pt; font-size: 7.4pt; line-height: 15.8pt; color: var(--ink2); }
+.track.main > .badge { border-color: var(--bronze2); color: var(--bronze2); }
+.badge.sm { margin-top: 4.5pt; height: 15.3pt; border-color: var(--bronze2); color: var(--bronze2); font-size: 7pt; line-height: 14.1pt; padding: 0 5.3pt; }
+.step { position: relative; padding-right: 21.6pt; margin-top: 16pt; }
+.step .n { position: absolute; right: 0; top: 0; font-size: 8.6pt; line-height: 13pt; color: var(--bronze2); }
+.step .n.x { font-family: FreeSerif, FRL; font-size: 7.6pt; color: var(--mute); }
+.step h4 { margin: 0; font-weight: 700; font-size: 10.2pt; line-height: 13pt; }
+.step p { margin: 2.5pt 0 0; font-size: 8.8pt; line-height: 13.6pt; color: var(--ink2); }
+.step.skipped { border-top: 0.5pt solid #d9d1c1; border-bottom: 0.5pt solid #d9d1c1; height: 78.6pt; box-sizing: border-box; padding-top: 7pt; margin-top: 14.5pt; }
+.step.skipped .n { top: -0.5pt; }
+.step.skipped p { margin-top: 4.5pt; }
+.step.skipped h4 { color: var(--mute); text-decoration: line-through; text-decoration-color: var(--mute); }
+.onwhat { position: absolute; left: 0; right: 0; border-top: 0.5pt solid #d9d1c1; padding-top: 11.8pt; }
+.track.main .onwhat { top: 289.3pt; } .track:not(.main) .onwhat { top: 267.6pt; }
+.onwhat .ow-lab { font-weight: 500; font-size: 7.2pt; line-height: 11pt; color: var(--mute); }
+.onwhat .bar { margin-top: 6.3pt; height: 14.4pt; display: flex; }
+.onwhat .bar.full { background: var(--bronze2); }
+.onwhat .bar.segs i { flex: 1; background: #ded4c4; border-left: 1pt solid #f0ece3; }
+.onwhat .bar.segs i.on { background: var(--bronze2); }
+.onwhat .bar.segs i:last-child { border-left: 1pt solid #f0ece3; }
+.onwhat p { margin: 5.7pt 0 0; font-size: 8.6pt; line-height: 13pt; color: var(--ink2); }
+.onwhat p b { color: var(--ink); }
+.track:not(.main) .step + .step { margin-top: 14.5pt; }
+.step.skipped + .step { margin-top: 15pt; }
+
+/* worked examples (pages "מסלול א׳/ב׳") */
+.pool { margin-top: 27pt; border-bottom: 0.5pt solid #cfc5b3; height: 36.9pt; display: flex; text-align: right; }
+.pool .amt { width: 111.6pt; font-weight: 700; font-size: 21pt; line-height: 26pt; padding-top: 1pt; }
+.pool h4 { margin: 0; font-weight: 700; font-size: 10pt; line-height: 13pt; }
+.pool p { margin: 3pt 0 0; font-size: 9pt; line-height: 13pt; color: var(--ink2); }
+.pool + .callout { margin-top: 10.8pt; }
+.ex-h { position: relative; margin-top: 15pt; padding-right: 25.9pt; font-size: 8pt; line-height: 12pt; color: var(--ink2); text-align: right; white-space: pre-wrap; }
+.ex-h b { font-size: 9.2pt; color: var(--ink); }
+.ex-h::before { content: ""; position: absolute; right: 0; top: 5.6pt; width: 18.7pt; border-top: 0.9pt solid var(--bronze2); }
+.tiers { position: relative; height: 84.7pt; margin-top: 8.4pt; }
+.tier { position: absolute; top: 0; width: 75pt; text-align: center; }
+.tier:nth-child(1) { right: 0; } .tier:nth-child(2) { right: 97.5pt; } .tier:nth-child(3) { right: 195pt; } .tier:nth-child(4) { right: 292.5pt; }
+.tier.last { right: 390pt; width: 112.5pt; }
+.tier .card { background: #f7f4ec; border: 0.7pt solid #cfc5b3; border-radius: 2.5pt; height: 66.2pt; box-sizing: border-box; }
+.tier.last .card { border-color: var(--bronze2); }
+.tier .tn { padding-top: 5.8pt; font-weight: 500; font-size: 6.4pt; line-height: 8pt; color: var(--bronze2); }
+.tier .ta { padding-top: 3.5pt; font-weight: 700; font-size: 12pt; line-height: 19pt; }
+.tier .td { padding-top: 3.3pt; font-size: 7.4pt; line-height: 9.3pt; color: var(--ink2); }
+.tier .rem { margin-top: 4.1pt; height: 14.4pt; background: #ded4c4; font-weight: 700; font-size: 7.8pt; line-height: 14.4pt; }
+.tier .rem span { font-weight: 400; font-size: 6.2pt; color: var(--ink2); }
+.conn { position: absolute; top: 24pt; width: 24.5pt; height: 11.2pt; margin-right: -1.5pt; }
+.conn i { position: absolute; right: -3.5pt; top: 3.7pt; width: 3.7pt; height: 3.7pt; border-radius: 50%; background: var(--bronze2); }
+.conn span { position: absolute; inset: 0; background: var(--bronze2); color: #fff; font-size: 6.6pt; line-height: 11.2pt; text-align: center; }
+.total { margin-top: 13pt; border-top: 1pt solid var(--bronze2); height: 33.7pt; display: flex; text-align: right; }
+.total .amt { width: 104.4pt; font-weight: 700; font-size: 12pt; line-height: 15pt; padding-top: 10.1pt; }
+.total .amt span { font-weight: 400; font-size: 8pt; color: var(--ink2); }
+.total p { margin: 0; padding-top: 7.5pt; width: 378pt; font-size: 8.4pt; line-height: 12.7pt; color: var(--ink2); }
+.ex-h.h2 { margin-top: 17pt; }
+.prop { margin-top: 8.7pt; height: 21.6pt; display: flex; }
+.prop i { display: block; font-style: italic; height: 21.6pt; box-sizing: border-box; background: var(--bronze2); border-left: 1pt solid #f0ece3; color: #fff; font-weight: 500; font-size: 7.4pt; line-height: 21.6pt; text-align: center; }
+.prop i.dk { flex: 1; background: var(--ink); border-left: 0; }
+.prop-cap { margin: 6.5pt 0 0; font-size: 8.4pt; line-height: 12.7pt; color: var(--ink2); text-align: right; }
+.prop-cap b { color: var(--ink); }
+.foot2 { margin-top: 9.4pt; border-top: 0.5pt solid #cfc5b3; padding-top: 7.5pt; display: flex; justify-content: space-between; height: 32.7pt; box-sizing: border-box; }
+.foot2 p { width: 229.2pt; margin: 0; font-size: 8.2pt; line-height: 12.1pt; color: var(--ink2); text-align: right; }
+.foot2 p b { color: var(--ink); }
+.callout b { color: var(--ink); }
+.callout.dark { border-right-color: var(--ink); padding-top: 5.7pt; padding-bottom: 6.1pt; }
+.callout.dark + .ex-h { margin-top: 17.9pt; }
+#ex-track-b .total { margin-top: 14.4pt; }
+.callout .mu { color: var(--mute); }
+.split { position: relative; height: 96pt; margin-top: 9.3pt; }
+.split .trunk { position: absolute; top: 6.3pt; right: 41.8pt; left: 43.2pt; border-top: 0.864pt solid var(--bronze2); }
+.split .root { position: absolute; top: 4.25pt; right: 39.35pt; width: 4.9pt; height: 4.9pt; border-radius: 50%; background: var(--bronze2); }
+.split .drop { position: absolute; top: 6.7pt; height: 15.9pt; width: 0; margin-right: -0.43pt; border-left: 0.864pt solid var(--bronze2); }
+.split .drop::after { content: ""; position: absolute; left: -2.3pt; bottom: -1.9pt; width: 3.74pt; height: 3.74pt; border-radius: 50%; background: var(--bronze2); }
+.gcard { position: absolute; top: 22.6pt; width: 87pt; height: 61.9pt; box-sizing: border-box; background: #f7f4ec; border: 0.7pt solid #cfc5b3; border-radius: 2.5pt; text-align: center; }
+.gcard.roof { border-color: var(--ink); }
+.gcard .tn { padding-top: 7pt; font-weight: 500; font-size: 6.4pt; line-height: 8pt; color: var(--bronze2); }
+.gcard .ta { padding-top: 4pt; font-weight: 700; font-size: 12pt; line-height: 19pt; }
+.gcard .td { padding-top: 2.8pt; font-size: 7.4pt; line-height: 9.3pt; color: var(--ink2); }
+#ex-track-b .tiers { margin-top: 9.4pt; height: 83.7pt; }
+
+/* growth path (page "מסלול הצמיחה") */
+.stages { margin-top: 26.1pt; display: flex; flex-direction: row-reverse; justify-content: space-between; }
+.stage { width: 109.8pt; height: 108.3pt; box-sizing: border-box; border-top: 2.4pt solid #ded4c4; text-align: right; }
+.stage.first { border-top-color: var(--bronze2); }
+.stage .sn { margin-top: 7.8pt; font-size: 7.2pt; line-height: 12.5pt; color: var(--bronze2); }
+.stage .sn span { position: relative; top: -1.5pt; }
+.stage .sn b { font-size: 15pt; margin-left: 9.2pt; }
+.stage h4 { margin: -1pt 0 0; font-weight: 700; font-size: 10pt; line-height: 13pt; }
+.stage p { margin: 3.5pt 0 0; font-size: 8.4pt; line-height: 12.9pt; color: var(--ink2); }
+.stage .sr { margin-top: 3.5pt; font-size: 7.4pt; line-height: 12.9pt; color: var(--mute); }
+.notes3 { margin-top: 15.9pt; display: flex; flex-direction: row-reverse; justify-content: space-between; }
+.notes3 > div { width: 148.3pt; height: 75.9pt; box-sizing: border-box; border-top: 0.9pt solid #cfc5b3; padding-top: 8pt; text-align: right; }
+.notes3 h4 { margin: 0; font-weight: 700; font-size: 8.8pt; line-height: 12pt; }
+.notes3 p { margin: 4pt 0 0; font-size: 8.4pt; line-height: 12.9pt; color: var(--ink2); }
+.notes3 p b { color: var(--ink); }
+
+/* clarifications (page "גבולות המודל") */
+.clar { border-top: 0.8pt solid #cfc5b3; padding: 14.6pt 0 10pt; text-align: right; }
+.clar.first { margin-top: 26.1pt; border-top: 1.6pt solid var(--bronze2); }
+.clar h3 { margin: 0 0 6.5pt; font-weight: 700; font-size: 12.5pt; line-height: 16pt; }
+.clar p { margin: 0; font-size: 9pt; line-height: 14.2pt; color: var(--ink2); }
+.clar p b { color: var(--ink); }
+.clar .csrc { margin-top: 5pt; font-size: 7.6pt; line-height: 14pt; color: var(--mute); }
+.clar .csrc span { font-weight: 500; margin-left: 1.7pt; }
+
+/* IP categories (pages "קניין רוחני") */
+.cats { margin-top: 26pt; display: flex; justify-content: space-between; }
+.cat { width: 151.2pt; height: 138.5pt; box-sizing: border-box; border-top: 1.6pt solid #ded4c4; text-align: right; }
+.cat.mid { border-top-color: var(--bronze2); }
+.cat .cn { margin-top: 9pt; font-weight: 500; font-size: 7.2pt; line-height: 9pt; color: var(--mute); }
+.cat.mid .cn { color: var(--bronze2); }
+.cat h4 { margin: 5pt 0 0; font-weight: 700; font-size: 10.6pt; line-height: 13.3pt; }
+.cat p { margin: 4pt 0 0; font-size: 8.1pt; line-height: 12pt; color: var(--ink2); }
+.cat .ce { margin-top: 3.5pt; font-size: 7.1pt; line-height: 9.9pt; color: var(--mute); }
+.cat-note { margin: 7.9pt 0 0; border-bottom: 0.6pt solid #cfc5b3; padding: 0 0 10pt; font-size: 8.1pt; line-height: 12.2pt; color: var(--ink2); text-align: right; }
+.cat-note b { color: var(--ink); }
+.gate { position: relative; border-bottom: 0.6pt solid #cfc5b3; padding: 0 0 12.9pt 30.2pt; text-align: right; }
+.gate.first { padding-top: 1pt; }
+.gate:not(.first) { padding-top: 14.6pt; }
+.gate .gn { position: absolute; left: 15.7pt; top: -1.2pt; font-weight: 700; font-size: 15pt; line-height: 20pt; color: var(--bronze2); }
+.gate:not(.first) .gn { top: 12.6pt; }
+.gate .gq { margin-top: 0; font-size: 9.4pt; line-height: 13pt; color: var(--ink2); }
+.gate .gq b { color: var(--ink); }
+.ck { position: relative; margin-top: 7.5pt; padding-right: 15.9pt; font-size: 8.8pt; line-height: 13.2pt; color: var(--ink); }
+.ck::before { content: ""; position: absolute; right: 0; top: 2.6pt; width: 9.4pt; height: 9.4pt; box-sizing: border-box; border: 1pt solid var(--bronze2); }
+.ck.one { margin-top: 7.8pt; }
+.ck.one + .ck.one { margin-top: 4.3pt; }
+.gate .or + .ck { margin-top: 3pt; }
+.gate .or { margin: 2pt 0 0; text-align: center; font-size: 7pt; line-height: 13pt; color: var(--mute); }
+.gbox { margin-top: 6.5pt; background: #f7f4ec; border-right: 2pt solid #cfc5b3; padding: 4.9pt 7.2pt 4.2pt 7pt; font-size: 8.2pt; line-height: 12.3pt; color: var(--ink2); }
+.gbox + .gbox { margin-top: 6.4pt; }
+.gbox { break-inside: avoid; }
+.gbox b { color: var(--ink); }
+.gbox.hi { border-right: 2.2pt solid var(--bronze2); font-size: 8.4pt; line-height: 13pt; }
+.gbox .gr { font-size: 7.2pt; line-height: 14pt; color: var(--mute); }
+.scales { margin-top: 14.4pt; display: flex; justify-content: space-between; }
+.scale { width: 228.2pt; height: 146pt; box-sizing: border-box; border-top: 2.2pt solid #ded4c4; text-align: right; }
+.scale.priv { border-top-color: var(--bronze2); }
+.scale .sl { margin-top: 11pt; font-weight: 500; font-size: 7.2pt; line-height: 9pt; color: var(--mute); }
+.scale.priv .sl { color: var(--bronze2); }
+.scale h4 { margin: 8pt 0 0; font-weight: 700; font-size: 13.5pt; line-height: 17pt; }
+.scale .own { display: inline-block; margin-top: 10pt; height: 18.1pt; padding: 0 7.2pt; background: var(--bronze2); color: #fff; font-weight: 700; font-size: 8.4pt; line-height: 18.1pt; }
+.scale ul { margin: 9.5pt 0 0; padding: 0 8.8pt 0 36pt; list-style: none; font-size: 8.6pt; line-height: 13.3pt; color: var(--ink2); }
+.scale li { position: relative; padding-right: 5.6pt; margin-bottom: 6.5pt; text-indent: 0; }
+.scale li::before { content: "•"; position: absolute; right: 0; }
+.scale li b { color: var(--ink); }
+.callout.soft { margin-top: 11.5pt; border-right: 2pt solid #cfc5b3; padding: 6pt 7.2pt 3pt 7pt; white-space: normal; }
+.callout.soft b.i2 { color: var(--ink2); }
+.callout .gr { font-size: 7.2pt; line-height: 14pt; color: var(--mute); }
+.callout.tight { padding: 6pt 7.9pt 8pt 7pt; }
+.scale .own + ul { margin-top: 7pt; }
+#ex-ip .ex-src { margin-top: 20.9pt; }
+
+/* dark chapter divider (part 05) — larger numeral, lower composition */
+.chapter.dark .topbar { height: 18.9pt; }
+.chapter.dark .topbar .en { letter-spacing: 2.1pt; }
+.chapter.dark .part { top: 220pt; right: 101.9pt; }
+.chapter.dark .prule { top: 228.7pt; }
+.chapter.dark .num { top: 237.1pt; right: 58.3pt; font-size: 138pt; line-height: 138pt; }
+.chapter.dark h1 { top: 377.75pt; line-height: 50.5pt; }
+.chapter.dark .trule { top: 513.8pt; }
+.chapter.dark .lead { top: 528pt; width: 372pt; }
+.chapter.dark .toc-line { width: 360pt; }
