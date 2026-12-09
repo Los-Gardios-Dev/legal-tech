@@ -23,6 +23,10 @@ python build.py            # → out/Los_Gardios_Partner_Handbook_HE.pdf
   stay correct after edits.
 - **Running header:** set from the hidden `span.rh` at the start of each section.
 
+**Current version: 1.1.** It embeds Amendment No. 1; see the git history for the v1.0 → v1.1
+diff. The published PDF is identified by its SHA-256, which is quoted in clause 1.3 of the
+agreement. A rebuild is not byte-identical, so after any change, update that clause.
+
 The v1.0 source was reconstructed from the published v1.0 PDF and verified against it. All
 911 body lines break identically. Positions match to within about 1pt, except where the
 original had layout glitches: on v1.0 pp. 43, 45, 50 and 51 the text started above the

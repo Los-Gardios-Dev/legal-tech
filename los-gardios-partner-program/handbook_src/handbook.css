@@ -21,7 +21,7 @@
   background: var(--paper);
   @top-left { content: string(runhead); font-family: FRL; font-weight: 500; font-size: 7.6pt; color: var(--mute);
               vertical-align: top; padding-top: 29.6pt; }
-  @bottom-left { content: "מדריך השותף · גרסה 1.0 · חסוי"; font-family: FRL; font-size: 7.6pt; color: var(--mute);
+  @bottom-left { content: "מדריך השותף · גרסה 1.1 · חסוי"; font-family: FRL; font-size: 7.6pt; color: var(--mute);
                  vertical-align: top; padding-top: 27.2pt; direction: rtl; }
   @bottom-right { content: counter(page); font-family: FRL; font-size: 8.5pt; color: var(--mute);
                   vertical-align: top; padding-top: 26.4pt; }

@@ -5,6 +5,64 @@ are Los Gardios Group's real, filled-in partner-program legal documents, not
 a generic Skills IL example. They should not be redistributed, forked, or
 installed the way the sibling `israeli-*` skill folders are.
 
+## Current state: Agreement v1.2 + Handbook v1.1 (amendments embedded)
+
+**What changed in this round.** Amendment No. 1 is no longer a separate document attached
+at the end of the handbook. All of its items are written into the body text of the Hebrew
+handbook. That handbook is now **version 1.1** (updated 01.12.2026, 58 pages). The handbook's
+design source now lives in the repository, under `handbook_src/`. It is HTML/CSS rendered with
+WeasyPrint 70.
+
+| File | What it is |
+|---|---|
+| `Los_Gardios_Partner_Handbook_HE.pdf` | Partner Handbook v1.1. SHA-256 `68dbc164d7162f19ede361472a84d51527c8a38bb32e140970496602278780ad` |
+| `handbook_src/` | Source of the PDF above (`handbook.html`, `handbook.css`, fonts, images, `build.py`) |
+| `Los_Gardios_Partner_Agreement_HE.docx/.pdf` | Partnership Agreement v1.2. Clauses 1.3, 2.1 and the acknowledgment identify handbook v1.1 by the hash above, with no reference to an appended amendment |
+
+**The handbook PDF is identified by its hash.** A rebuild from the source is not byte-identical
+(font subset names differ), so its SHA-256 changes. After any handbook change, update clause
+1.3 of the agreement with the new file's hash.
+
+**Stale files: don't distribute.** `Los_Gardios_Partner_Handbook_HE.docx` is the v1.0 text
+and does not include the amendments. The `_EN` files are several rounds behind (see below).
+
+### Amendment No. 1: where each item now sits in the handbook
+
+1. **Royal Member** (7(ד), 1(יז), the "גבולות המודל" explainer page): the title and the
+   automatic placement are organizational recognition only. Taking part in any compensation
+   tier (including tier 4 and the macro tier 6(ג)(5)) requires a signed determination
+   (agreement 4.1). Removed: "participates by virtue of the automatic placement alone", "the
+   update is declaratory only", "its exact economic scope", and the stale reference to 4(א)(5).
+2. **"Work = consent"** (5(ו), 3(ה), definition 1(ו)): the doctrine covers operational
+   terms, risk, confidentiality and IP only. It does not set compensation terms.
+3. **Non-solicitation: 18 months after termination** (9(ב), 8(יא), 9(ג2), 13(א), two explainer
+   pages): aligned with agreement 2.7, including the scope "parties the partner came into
+   contact with". Confidentiality, methodology and IP obligations remain unlimited in time.
+4. **Liquidated damages** (9(ח)): the clause is replaced. It covers intentional and malicious
+   harm, is 100,000 ₪ per separate breach event, and agreement 4.2 prevails.
+5. **Termination for cause** (12(ז)): the clause is replaced, matching agreement 3.3. Updated
+   the references that depended on it: 9(ד) → 12(ז)(א), and 12(ג).
+6. **Losses / cancellations / refunds** (6(יא), 12(ה)): adjustments and repayments under
+   agreement 4.3 are not a setoff, and impose no personal liability.
+7. **Confidentiality exceptions** (9(א), 9(ג1)): the exceptions of agreement 2.5 apply to all
+   of section 9. Investor due diligence is not an exception.
+8. **Employment** (2(א), 12(א), "מעמד השותף" explainer page): the declarations are subject
+   to agreement 1.2.
+9. **Organization name** (1(א), cover, part divider pages, "לפני שמתחילים"): Los Gardios LTD
+   (company no. 516819257) is the only legal party. Branding is Los Gardios Holdings.
+
+### Consistency fixes found during the sweep (no change in substance; aligned with the agreement, which prevails)
+
+- **10(ו) and 10(ז)** previously applied the liquidated damages to unauthorized tool use and to
+  negligence, and allowed immediate termination for any negligence. Liquidated damages now
+  apply "as set out in 9(ח)", meaning intentional and malicious harm. Immediate termination now
+  applies to a severe security incident caused by gross negligence (12(ז)(ג)). Otherwise the
+  curable material-breach route applies.
+- **12(ב)**: added the 30-day default notice period for a partner with no assigned tier
+  (agreement 3.3).
+- **Definitions, clause כ**: defined "the Partnership Agreement" (also called "the framework
+  agreement") and "this agreement". The order of precedence follows agreement 2.4.
+
 ## Round 6 — design pass: spacing, real Table of Contents, first-person Contract, a completeness bugfix
 
 Your last message bundled several distinct asks; here's what each one turned
